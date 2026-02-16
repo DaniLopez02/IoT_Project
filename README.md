@@ -1,3 +1,49 @@
+# Edge AI IoT Person Detection with Arduino & Raspberry Pi
+
+## Project Overview
+This project implements a **person detection and monitoring system** leveraging **Edge AI** with a **Random Forest classifier** on a Raspberry Pi, combined with a multi-sensor **IoT network** of Arduino nodes. The system performs **local inference** at the edge, enabling **real-time detection, low-latency response, and privacy-preserving operation**, while also providing cloud storage and visualization capabilities.
+
+## System Architecture
+- **Arduino Node 1**: Aggregator node connected to multiple sensors:  
+  - Ultrasonic 1  
+  - Proximity 1  
+  - Light (LDR)  
+  - Vibration  
+  - PIR Motion  
+- **Arduino Node 2**: Remote sensor node with:  
+  - Ultrasonic 2  
+  - Proximity 2  
+  - Communicates wirelessly with Node 1 via **LoRa**, enabling long-range, low-power data transfer.  
+- **Data Flow**:  
+  1. Arduino 2 sends sensor data to Arduino 1 via LoRa.  
+  2. Arduino 1 aggregates its own sensor readings with data from Node 2.  
+  3. Normalization occurs locally on both Arduinos.  
+  4. Consolidated data is sent to the Raspberry Pi via serial communication in JSON format.  
+  5. Further normalization is applied on the Pi, where **Edge AI** (Random Forest classifier) processes the data locally.  
+  6. Processed results are uploaded to **ThingSpeak** for cloud storage and real-time dashboard visualization in MATLAB.
+
+## Edge AI Implementation
+- **Model:** Random Forest classifier trained to detect presence/activity patterns based on multi-sensor input.  
+- **Execution:** Runs entirely on the Raspberry Pi to enable **on-device inference**.  
+- **Benefits:**  
+  - **Low-latency detection** without relying on cloud computing.  
+  - **Energy-efficient**, suitable for low-power IoT networks.  
+  - **Privacy-preserving**, as sensitive sensor data does not leave the local network.
+
+## Features
+- Real-time detection and monitoring of human presence.  
+- Distributed IoT sensor network with LoRa communication.  
+- Edge AI inference with Random Forest classifier.  
+- Cloud integration via ThingSpeak for storage and MATLAB analysis.  
+- Real-time visualization through dashboards.  
+
+## Requirements
+- **Hardware:**  
+  - Raspberry Pi 4 (or similar)  
+  - Arduino Uno/Nano x2  
+  - Sensors: Ultrasonic, Proximity, LDR, Vibration, PIR Motion  
+  - LoRa modules for Arduino 2 → Arduino 1 communication  
+---------------------------------------------------------------
 dataset.csv----
 A dataset containing sensor readings from different real-world scenarios. 
 Each row represents a combination of sensor activations, and the PersonClass column indicates the expected room occupancy or presence state. This dataset is used to train the machine learning model.
